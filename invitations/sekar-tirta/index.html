@@ -14,16 +14,6 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
 
-<script src="https://cdn.tailwindcss.com"></script>
-<script>
-  tailwind.config = {
-    theme: { extend: {
-      colors: { paper:'#F8F4EC', heritage:'#4A1C24', sage:'#5C6F5B', gold:'#C8A35F', ink:'#2C2623' },
-      fontFamily: { script:['"Great Vibes"','cursive'], serif:['"Cormorant Garamond"','serif'], sans:['"Plus Jakarta Sans"','sans-serif'] }
-    } }
-  };
-</script>
-
 <noscript><style>
   #gate{display:none!important} html.locked,html.locked body{overflow:auto!important} .js [data-rv]{opacity:1!important}
 </style></noscript>
@@ -159,7 +149,7 @@ input,select,textarea{font-family:inherit}
 /* ============================================================
    HERO
    ============================================================ */
-#hero{position:relative;height:100vh;height:100dvh;min-height:640px;overflow:hidden;background:#f3e2d4}
+#hero{position:relative;height:100vh;height:100svh;min-height:640px;overflow:hidden;background:#f3e2d4}
 .h-par{will-change:transform}
 .h-back{top:-10%;bottom:-10%}
 .h-backdrop{position:absolute;inset:0;width:100%;height:100%}
@@ -371,6 +361,36 @@ textarea.inp{min-height:104px;resize:vertical;line-height:1.6}
 @media (prefers-reduced-motion:reduce){
   .gold-text,.ambient .blob,.scroll-ind-wrap,.seal-pulse{animation:none!important}
 }
+
+/* ============================================================
+   PERFORMANCE LAYER  (cheap paints, GPU-only motion)
+   ============================================================ */
+@media (max-width:767px){.ambient{display:none}}
+.wash{filter:none}
+.paper::before{mix-blend-mode:normal;opacity:.4}
+.gold-text{animation:none}
+.glass{backdrop-filter:none;-webkit-backdrop-filter:none;background:linear-gradient(150deg,rgba(255,255,255,.9),rgba(255,248,236,.68))}
+.btn-ghost{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(255,255,255,.74)}
+.g-open{backdrop-filter:none;-webkit-backdrop-filter:none}
+.dock-nav{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(58,16,23,.94)}
+#lightbox{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(32,8,14,.95)}
+.seal-btn{filter:none}
+.disc{filter:none;border-radius:50%;box-shadow:0 8px 14px -2px rgba(0,0,0,.5)}
+.disc-vinyl,.s-line,.h-backdrop,.h-flor,.h-vine{will-change:transform}
+.h-back::after{content:"";position:absolute;inset:0;background-image:var(--noise);opacity:.4;pointer-events:none}
+.h-jwrap{position:absolute;left:0;right:0;bottom:6.5%;aspect-ratio:430/300;will-change:transform}
+.h-joglo{left:0;right:0;top:0;bottom:auto;width:100%;height:100%}
+
+/* floral wind: compositor-thread CSS animation, no JS per frame */
+.lyr{display:block;width:100%;height:auto;overflow:visible;transform-origin:var(--ox,0%) var(--oy,0%);will-change:transform;animation:sway var(--d,5s) ease-in-out var(--dl,0s) infinite alternate}
+.lyr.abs,[data-flor] .lyr.abs{position:absolute;inset:0;width:100%;height:100%}
+@keyframes sway{from{transform:rotate(calc(var(--a,2) * -1deg))}to{transform:rotate(calc(var(--a,2) * 1deg))}}
+.off .lyr{animation-play-state:paused;will-change:auto}
+.bfly{transition:opacity 1.6s}
+.bfly .wl,.bfly .wr{transform-origin:50% 50%;animation:flap var(--f,.2s) ease-in-out infinite alternate}
+@keyframes flap{to{transform:scaleX(.18)}}
+.paused .bfly .wl,.paused .bfly .wr{animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){.lyr,.bfly .wl,.bfly .wr{animation:none}}
 </style>
 </head>
 
@@ -418,6 +438,12 @@ textarea.inp{min-height:104px;resize:vertical;line-height:1.6}
       <rect x="40" y="76" width="120" height="14" fill="#6b2a37"/>
       <rect x="50" y="76" width="5" height="14" fill="#f3d9a0" opacity=".7"/><rect x="72" y="76" width="5" height="14" fill="#f3d9a0" opacity=".7"/><rect x="123" y="76" width="5" height="14" fill="#f3d9a0" opacity=".7"/><rect x="145" y="76" width="5" height="14" fill="#f3d9a0" opacity=".7"/>
     </g>
+    <radialGradient id="ws-f2b9bf"><stop offset="0" stop-color="#f2b9bf"/><stop offset=".5" stop-color="#f2b9bf" stop-opacity=".55"/><stop offset="1" stop-color="#f2b9bf" stop-opacity="0"/></radialGradient>
+    <radialGradient id="ws-c6d1e8"><stop offset="0" stop-color="#c6d1e8"/><stop offset=".5" stop-color="#c6d1e8" stop-opacity=".55"/><stop offset="1" stop-color="#c6d1e8" stop-opacity="0"/></radialGradient>
+    <radialGradient id="ws-fbd9b8"><stop offset="0" stop-color="#fbd9b8"/><stop offset=".5" stop-color="#fbd9b8" stop-opacity=".55"/><stop offset="1" stop-color="#fbd9b8" stop-opacity="0"/></radialGradient>
+    <radialGradient id="ws-c9d9c2"><stop offset="0" stop-color="#c9d9c2"/><stop offset=".5" stop-color="#c9d9c2" stop-opacity=".55"/><stop offset="1" stop-color="#c9d9c2" stop-opacity="0"/></radialGradient>
+    <radialGradient id="ws-fff"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+    <radialGradient id="ws-8c6226"><stop offset="0" stop-color="#8c6226"/><stop offset=".5" stop-color="#8c6226" stop-opacity=".55"/><stop offset="1" stop-color="#8c6226" stop-opacity="0"/></radialGradient>
     <!-- flower symbols: rose / jasmine / bud / leaf / eucalyptus are injected by JS (see buildSymbols) -->
   </defs>
 </svg>
@@ -443,39 +469,59 @@ textarea.inp{min-height:104px;resize:vertical;line-height:1.6}
         </defs>
         <rect width="430" height="1032" fill="url(#skyG)"/>
         <!-- pigment washes -->
-        <ellipse cx="70" cy="230" rx="190" ry="120" fill="#f2b9bf" opacity=".4" filter="url(#blurS)"/>
-        <ellipse cx="380" cy="330" rx="160" ry="100" fill="#c6d1e8" opacity=".55" filter="url(#blurS)"/>
-        <ellipse cx="210" cy="540" rx="230" ry="90" fill="#fbd9b8" opacity=".55" filter="url(#blurS)"/>
-        <ellipse cx="60" cy="640" rx="140" ry="60" fill="#c9d9c2" opacity=".5" filter="url(#blurS)"/>
+        <ellipse cx="70" cy="230" rx="190" ry="120" fill="url(#ws-f2b9bf)" opacity=".4"/>
+        <ellipse cx="380" cy="330" rx="160" ry="100" fill="url(#ws-c6d1e8)" opacity=".55"/>
+        <ellipse cx="210" cy="540" rx="230" ry="90" fill="url(#ws-fbd9b8)" opacity=".55"/>
+        <ellipse cx="60" cy="640" rx="140" ry="60" fill="url(#ws-c9d9c2)" opacity=".5"/>
         <!-- sun -->
         <circle cx="302" cy="470" r="170" fill="url(#sunG)"/>
-        <circle cx="302" cy="470" r="46" fill="#fde7bf" opacity=".85" filter="url(#wc)"/>
+        <circle cx="302" cy="470" r="46" fill="#fde7bf" opacity=".85"/>
         <!-- clouds -->
-        <g fill="#fff" opacity=".6" filter="url(#blurM)">
+        <g fill="url(#ws-fff)" opacity=".6">
           <ellipse cx="86" cy="420" rx="72" ry="14"/><ellipse cx="128" cy="408" rx="46" ry="12"/>
           <ellipse cx="350" cy="300" rx="64" ry="12"/><ellipse cx="318" cy="290" rx="34" ry="10"/>
           <ellipse cx="190" cy="560" rx="80" ry="11"/>
         </g>
         <!-- mountains: far / mid / near -->
-        <path d="M-10 640 L38 596 L86 632 L150 556 L212 624 L274 574 L334 630 L392 586 L440 622 V800 H-10Z" fill="#cfc8dd" opacity=".8" filter="url(#wc)"/>
-        <path d="M-10 690 L52 628 L110 676 L176 604 L240 672 L300 618 L362 676 L440 636 V820 H-10Z" fill="#aebdb3" opacity=".88" filter="url(#wc)"/>
-        <path d="M-10 740 L60 690 L130 728 L200 676 L270 726 L340 684 L440 730 V840 H-10Z" fill="#8fa68f" opacity=".95" filter="url(#wc)"/>
+        <path d="M-10 640 L38 596 L86 632 L150 556 L212 624 L274 574 L334 630 L392 586 L440 622 V800 H-10Z" fill="#cfc8dd" opacity=".8"/>
+        <path d="M-10 690 L52 628 L110 676 L176 604 L240 672 L300 618 L362 676 L440 636 V820 H-10Z" fill="#aebdb3" opacity=".88"/>
+        <path d="M-10 740 L60 690 L130 728 L200 676 L270 726 L340 684 L440 730 V840 H-10Z" fill="#8fa68f" opacity=".95"/>
         <rect y="690" width="430" height="110" fill="url(#mistG)"/>
         <!-- rolling hills -->
-        <path d="M-10 800 C70 768 150 792 220 780 C300 768 370 792 440 774 V1040 H-10Z" fill="url(#hillG)" filter="url(#wc)"/>
-        <path d="M-10 860 C90 838 170 866 250 850 C330 836 390 858 440 848 V1040 H-10Z" fill="#6f8a6d" opacity=".75" filter="url(#wc)"/>
+        <path d="M-10 800 C70 768 150 792 220 780 C300 768 370 792 440 774 V1040 H-10Z" fill="url(#hillG)"/>
+        <path d="M-10 860 C90 838 170 866 250 850 C330 836 390 858 440 848 V1040 H-10Z" fill="#6f8a6d" opacity=".75"/>
         <!-- grass flecks -->
         <g stroke="#e8f0dd" stroke-opacity=".45" stroke-width="1" stroke-linecap="round" fill="none">
           <path d="M30 812 q3 -9 5 0 M52 822 q3 -9 5 0 M92 808 q3 -9 5 0 M340 810 q3 -9 5 0 M380 822 q3 -9 5 0 M404 806 q3 -9 5 0"/>
         </g>
         <!-- watercolor paper grain -->
-        <rect width="430" height="1032" filter="url(#paperN)" opacity=".55" style="mix-blend-mode:multiply"/>
       </svg>
     </div>
 
     <!-- LAYER 2 · MIDGROUND (Joglo) -->
     <!-- SWAP ASSET: assets/mid-joglo.webp (4:3, transparent) -->
     <div class="layer l2 h-par" id="hMid">
+      <div class="h-jwrap">
+      <svg class="h-palm lyr abs" viewBox="0 0 430 300" aria-hidden="true" style="--a:1.7;--d:5.2s;--dl:-1.3s;--ox:5%;--oy:99%"><g>
+          <path d="M22 296 C20 260 26 226 34 188" stroke="#7a6a54" stroke-width="4" fill="none" stroke-linecap="round"/>
+          <g>
+            <path d="M34 190 C18 168 -4 168 -20 188 C0 178 20 182 34 190Z" fill="#6f8b6c"/>
+            <path d="M34 190 C26 160 6 148 -12 152 C8 158 24 170 34 190Z" fill="#82a07e"/>
+            <path d="M34 190 C42 160 62 148 80 154 C60 158 44 170 34 190Z" fill="#6a8767"/>
+            <path d="M34 190 C52 170 74 172 90 192 C70 182 50 184 34 190Z" fill="#5d7a5c"/>
+            <path d="M34 190 C34 166 30 150 24 138 C38 152 40 170 34 190Z" fill="#8fae88"/>
+          </g>
+        </g></svg>
+      <svg class="h-palm lyr abs" viewBox="0 0 430 300" aria-hidden="true" style="--a:1.9;--d:6.4s;--dl:-3.1s;--ox:95%;--oy:99%"><g>
+          <path d="M410 296 C412 262 406 228 398 190" stroke="#7a6a54" stroke-width="4" fill="none" stroke-linecap="round"/>
+          <g>
+            <path d="M398 192 C414 170 436 170 452 190 C432 180 412 184 398 192Z" fill="#6f8b6c"/>
+            <path d="M398 192 C406 162 426 150 444 154 C424 160 408 172 398 192Z" fill="#82a07e"/>
+            <path d="M398 192 C390 162 370 150 352 156 C372 160 388 172 398 192Z" fill="#6a8767"/>
+            <path d="M398 192 C380 172 358 174 342 194 C362 184 382 186 398 192Z" fill="#5d7a5c"/>
+            <path d="M398 192 C398 168 402 152 408 140 C394 154 392 172 398 192Z" fill="#8fae88"/>
+          </g>
+        </g></svg>
       <svg class="h-joglo" viewBox="0 0 430 300" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
         <defs>
           <linearGradient id="roofG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#93404b"/><stop offset="1" stop-color="#4a1c24"/></linearGradient>
@@ -488,27 +534,6 @@ textarea.inp{min-height:104px;resize:vertical;line-height:1.6}
         </defs>
         <!-- ground shadow -->
         <ellipse cx="215" cy="297" rx="215" ry="11" fill="#3b4c3a" opacity=".28"/>
-        <!-- banana / palm fronds left & right (sway) -->
-        <g>
-          <path d="M22 296 C20 260 26 226 34 188" stroke="#7a6a54" stroke-width="4" fill="none" stroke-linecap="round"/>
-          <g class="sway" data-ox="34" data-oy="190" data-amp="2.6" data-dur="4.6">
-            <path d="M34 190 C18 168 -4 168 -20 188 C0 178 20 182 34 190Z" fill="#6f8b6c"/>
-            <path d="M34 190 C26 160 6 148 -12 152 C8 158 24 170 34 190Z" fill="#82a07e"/>
-            <path d="M34 190 C42 160 62 148 80 154 C60 158 44 170 34 190Z" fill="#6a8767"/>
-            <path d="M34 190 C52 170 74 172 90 192 C70 182 50 184 34 190Z" fill="#5d7a5c"/>
-            <path d="M34 190 C34 166 30 150 24 138 C38 152 40 170 34 190Z" fill="#8fae88"/>
-          </g>
-        </g>
-        <g>
-          <path d="M410 296 C412 262 406 228 398 190" stroke="#7a6a54" stroke-width="4" fill="none" stroke-linecap="round"/>
-          <g class="sway" data-ox="398" data-oy="192" data-amp="2.8" data-dur="5.3">
-            <path d="M398 192 C414 170 436 170 452 190 C432 180 412 184 398 192Z" fill="#6f8b6c"/>
-            <path d="M398 192 C406 162 426 150 444 154 C424 160 408 172 398 192Z" fill="#82a07e"/>
-            <path d="M398 192 C390 162 370 150 352 156 C372 160 388 172 398 192Z" fill="#6a8767"/>
-            <path d="M398 192 C380 172 358 174 342 194 C362 184 382 186 398 192Z" fill="#5d7a5c"/>
-            <path d="M398 192 C398 168 402 152 408 140 C394 154 392 172 398 192Z" fill="#8fae88"/>
-          </g>
-        </g>
         <!-- stone platform -->
         <rect x="46" y="270" width="338" height="14" rx="2" fill="#dccdab"/>
         <rect x="34" y="282" width="362" height="16" rx="2" fill="#c8b48c"/>
@@ -539,8 +564,8 @@ textarea.inp{min-height:104px;resize:vertical;line-height:1.6}
           <circle cx="104" cy="192.5" r="1.6"/><circle cx="126" cy="192.5" r="1.6"/><circle cx="148" cy="192.5" r="1.6"/><circle cx="170" cy="192.5" r="1.6"/><circle cx="192" cy="192.5" r="1.6"/><circle cx="215" cy="192.5" r="2.2"/><circle cx="238" cy="192.5" r="1.6"/><circle cx="260" cy="192.5" r="1.6"/><circle cx="282" cy="192.5" r="1.6"/><circle cx="304" cy="192.5" r="1.6"/><circle cx="326" cy="192.5" r="1.6"/>
         </g>
         <!-- hanging lamps (sway) -->
-        <g class="sway" data-ox="150" data-oy="197" data-amp="3" data-dur="3.4"><path d="M150 197 V210" stroke="#c8a35f" stroke-width=".8"/><ellipse cx="150" cy="215" rx="5" ry="7" fill="#ffd98f"/><circle cx="150" cy="215" r="13" fill="url(#lampG)"/></g>
-        <g class="sway" data-ox="280" data-oy="197" data-amp="3" data-dur="3.9"><path d="M280 197 V210" stroke="#c8a35f" stroke-width=".8"/><ellipse cx="280" cy="215" rx="5" ry="7" fill="#ffd98f"/><circle cx="280" cy="215" r="13" fill="url(#lampG)"/></g>
+        <g><path d="M150 197 V210" stroke="#c8a35f" stroke-width=".8"/><ellipse cx="150" cy="215" rx="5" ry="7" fill="#ffd98f"/><circle cx="150" cy="215" r="13" fill="url(#lampG)"/></g>
+        <g><path d="M280 197 V210" stroke="#c8a35f" stroke-width=".8"/><ellipse cx="280" cy="215" rx="5" ry="7" fill="#ffd98f"/><circle cx="280" cy="215" r="13" fill="url(#lampG)"/></g>
         <!-- roof tier 1 (penanggap) -->
         <path d="M22 192 C56 194 86 182 104 156 L326 156 C344 182 374 194 408 192 L398 206 C300 216 130 216 32 206 Z" fill="url(#roofG)"/>
         <path d="M22 192 C56 194 86 182 104 156 L326 156 C344 182 374 194 408 192 L398 206 C300 216 130 216 32 206 Z" fill="url(#shingle)"/>
@@ -567,6 +592,7 @@ textarea.inp{min-height:104px;resize:vertical;line-height:1.6}
         <!-- subtle tier shadow -->
         <path d="M94 160 H336 V166 H94Z" fill="#2a0d12" opacity=".25"/>
       </svg>
+      </div>
     </div>
 
     <!-- LAYER 3 · FOREGROUND FRAME (swaying florals) -->
@@ -597,7 +623,7 @@ textarea.inp{min-height:104px;resize:vertical;line-height:1.6}
       <div class="scroll-ind" data-h><div class="scroll-ind-wrap" style="display:flex;flex-direction:column;align-items:center;gap:8px"><div class="mouse"></div><span>Scroll</span></div></div>
     </div>
     <!-- torn watercolor edge into next section -->
-    <svg class="h-edge" viewBox="0 0 430 44" preserveAspectRatio="none" aria-hidden="true"><path d="M-10 26 C50 10 110 38 190 24 C270 10 340 36 440 18 V50 H-10Z" fill="#F8F4EC" filter="url(#wc)"/></svg>
+    <svg class="h-edge" viewBox="0 0 430 44" preserveAspectRatio="none" aria-hidden="true"><path d="M-10 26 C50 10 110 38 190 24 C270 10 340 36 440 18 V50 H-10Z" fill="#F8F4EC"/></svg>
   </section>
 
   <!-- ===================== SECTION 2 · AYAT ===================== -->
@@ -908,10 +934,13 @@ const rand = (a, b) => a + Math.random() * (b - a);
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const f1 = n => Math.round(n * 10) / 10;
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const LITE = matchMedia('(pointer: coarse)').matches || innerWidth < 768;     // phones/tablets: no blur filters, lighter canvas
+const fb = px => LITE ? {} : { filter: `blur(${px}px)` }, fb0 = LITE ? {} : { filter: 'blur(0px)' };
 const mulberry = a => () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
 const pick = (r, arr) => arr[Math.floor(r() * arr.length)];
 
 gsap.registerPlugin(ScrollTrigger);
+ScrollTrigger.config({ ignoreMobileResize: true });
 if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 window.scrollTo(0, 0);
 
@@ -998,9 +1027,17 @@ function branchSVG(rnd, b) {
   }
   for (const fl of b.flowers || []) {
     const [px, py] = P(fl.t), rot = f1(rnd() * 360);
-    s += `<g class="bloom" data-cx="${f1(px)}" data-cy="${f1(py)}" data-amp="${f1(3 + rnd() * 5)}" data-dur="${f1(2.4 + rnd() * 2.9)}"><use href="#f-${fl.type}" transform="translate(${f1(px)} ${f1(py)}) rotate(${rot}) scale(${fl.s})"/></g>`;
+    s += `<use href="#f-${fl.type}" transform="translate(${f1(px)} ${f1(py)}) rotate(${rot}) scale(${fl.s})"/>`;
   }
-  return `<g class="sway" data-ox="${f1(x0)}" data-oy="${f1(y0)}" data-amp="${f1(b.amp || 2 + rnd() * 2.6)}" data-dur="${f1(b.dur || 3.6 + rnd() * 3.6)}">${s}</g>`;
+  return s;
+}
+/* Each corner = a few separate <svg> layers. Every layer sways on the GPU compositor
+   (CSS transform animation, own duration/amplitude/phase) so the browser never re-paints the flowers. */
+function swayLayers(vb, groups, rnd, origins, amp) {
+  return groups.map((g, i) => {
+    const a = f1(amp[0] + rnd() * amp[1]), d = f1(4.2 + rnd() * 3.8), dl = f1(-rnd() * d), o = origins[i] || origins[0];
+    return `<svg class="lyr${i ? ' abs' : ''}" viewBox="${vb}" aria-hidden="true" style="--a:${a};--d:${d}s;--dl:${dl}s;--ox:${o[0]};--oy:${o[1]}">${g.join('')}</svg>`;
+  }).join('');
 }
 function cornerSVG(seed) {
   const r = mulberry(seed), j = () => (r() - .5) * 8, ax = 8, ay = 8;
@@ -1012,24 +1049,27 @@ function cornerSVG(seed) {
     { x:ax, y:ay, ang:81 + j(), len:180, bend:-14, leaves:8, flowers:[{ t:.46, type:'jas', s:.8 }, { t:1, type:'bud', s:1.1 }] },
     { x:ax, y:ay, ang:42 + j(), len:122, bend:6, leaves:3, ls:.7, w:2, flowers:[{ t:1, type:'rose', s:1.5 }] }
   ];
-  return `<svg viewBox="0 0 260 320" aria-hidden="true">${B.map(b => branchSVG(r, b)).join('')}</svg>`;
+  const s = B.map(b => branchSVG(r, b));
+  return swayLayers('0 0 260 320', [[s[0], s[1], s[5]], [s[2], s[4]], [s[3]]], r, [['3.1%', '2.5%']], [1.8, 2.2]);
 }
 function vineSVG(seed) {
   const r = mulberry(seed), xs = [14, 66, 118, 170, 215, 262, 312, 364, 416];
-  const B = xs.map((x, i) => ({
+  const s = xs.map((x, i) => branchSVG(r, {
     x, y: -4, ang: 90 + (r() - .5) * 34, len: 70 + r() * 92, bend: (r() - .5) * 46, leaves: 9 + Math.floor(r() * 5), ls: .66 + r() * .2, w: 1.8,
     euc: i % 3 === 1, flowers: r() > .55 ? [{ t:1, type: r() > .5 ? 'bud' : 'jas', s: .72 }] : []
   }));
-  return `<svg viewBox="0 0 430 190" aria-hidden="true">${B.map(b => branchSVG(r, b)).join('')}</svg>`;
+  const groups = [[], [], []], sum = [0, 0, 0], cnt = [0, 0, 0];
+  xs.forEach((x, i) => { groups[i % 3].push(s[i]); sum[i % 3] += x; cnt[i % 3]++; });
+  return swayLayers('0 0 430 190', groups, r, sum.map((v, i) => [f1(v / cnt[i] / 430 * 100) + '%', '0%']), [.9, 1.1]);
 }
 function sprigSVG(seed) {
   const r = mulberry(seed);
-  const B = [
+  const s = [
     { x:6, y:6, ang:32, len:104, bend:-10, leaves:6, ls:.8, flowers:[{ t:1, type:'rose', s:.82 }] },
     { x:6, y:6, ang:70, len:92, bend:8, leaves:5, ls:.7, flowers:[{ t:.62, type:'jas', s:.7 }, { t:1, type:'bud', s:.85 }] },
     { x:6, y:6, ang:50, len:70, bend:4, leaves:5, euc:true, ls:.8, flowers:[] }
-  ];
-  return `<svg viewBox="0 0 140 150" aria-hidden="true">${B.map(b => branchSVG(r, b)).join('')}</svg>`;
+  ].map(b => branchSVG(r, b));
+  return swayLayers('0 0 140 150', [[s[2], s[0]], [s[1]]], r, [['4.3%', '4%']], [2, 2.4]);
 }
 /* inject florals */
 const FLOR = { corner: cornerSVG, vine: vineSVG, sprig: sprigSVG };
@@ -1052,6 +1092,7 @@ $('#sealArt').innerHTML = `
     <radialGradient id="sealG" cx=".38" cy=".3" r=".9"><stop offset="0" stop-color="#f7e6b0"/><stop offset=".4" stop-color="#d7b46a"/><stop offset=".78" stop-color="#a97f35"/><stop offset="1" stop-color="#7a5622"/></radialGradient>
     <radialGradient id="sealIn" cx=".6" cy=".7" r=".9"><stop offset="0" stop-color="#e9cd8a"/><stop offset=".6" stop-color="#bf9548"/><stop offset="1" stop-color="#8c6226"/></radialGradient>
   </defs>
+  <path d="${blobPath(100, 100, 84, 15, 6, 11)}" fill="#000" opacity=".3" transform="translate(3 8)"/>
   <path d="${blobPath(100, 100, 84, 15, 6, 11)}" fill="url(#sealG)"/>
   <path d="${blobPath(100, 100, 84, 15, 6, 11)}" fill="none" stroke="#fff3c9" stroke-opacity=".5" stroke-width="1.4"/>
   <circle cx="100" cy="100" r="62" fill="url(#sealIn)" stroke="#7a5622" stroke-opacity=".6" stroke-width="2"/>
@@ -1084,7 +1125,7 @@ function portraitBride() {
     <linearGradient id="pbSk" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f0c9aa"/><stop offset="1" stop-color="#d9a98a"/></linearGradient>
   </defs>
   <rect width="300" height="400" fill="url(#pbBg)"/>
-  <ellipse cx="60" cy="90" rx="90" ry="60" fill="#f2b9bf" opacity=".4" filter="url(#blurS)"/>
+  <ellipse cx="60" cy="90" rx="90" ry="60" fill="url(#ws-f2b9bf)" opacity=".4"/>
   <circle cx="150" cy="188" r="120" fill="#fff" opacity=".42"/>
   <circle cx="150" cy="188" r="106" fill="none" stroke="#c8a35f" stroke-opacity=".55" stroke-width="1"/>
   <path d="M14 400 C18 334 76 294 150 288 C224 294 282 334 286 400Z" fill="url(#pbDr)"/>
@@ -1115,7 +1156,7 @@ function portraitGroom() {
     <linearGradient id="pgBl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a5636"/><stop offset="1" stop-color="#5e3520"/></linearGradient>
   </defs>
   <rect width="300" height="400" fill="url(#pgBg)"/>
-  <ellipse cx="250" cy="110" rx="90" ry="60" fill="#c6d1e8" opacity=".5" filter="url(#blurS)"/>
+  <ellipse cx="250" cy="110" rx="90" ry="60" fill="url(#ws-c6d1e8)" opacity=".5"/>
   <circle cx="150" cy="188" r="120" fill="#fff" opacity=".42"/>
   <circle cx="150" cy="188" r="106" fill="none" stroke="#c8a35f" stroke-opacity=".55" stroke-width="1"/>
   <path d="M10 400 C14 334 72 294 150 288 C228 294 286 334 290 400Z" fill="url(#pgSuit)"/>
@@ -1145,8 +1186,8 @@ const GAL = [
   { cap:'Senja di Pendopo', ar:'3/4', vb:'0 0 300 400', col:'a', svg:() => `
     <defs><linearGradient id="gs1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cdbfe0"/><stop offset=".5" stop-color="#f4c9b4"/><stop offset="1" stop-color="#f9e4c4"/></linearGradient></defs>
     <rect width="300" height="400" fill="url(#gs1)"/><circle cx="214" cy="196" r="48" fill="#fde9c1" opacity=".92"/>
-    <path d="M0 270 L60 215 L110 255 L170 200 L240 258 L300 225 V400 H0Z" fill="#b6a8c4" opacity=".85" filter="url(#wc)"/>
-    <path d="M0 312 L80 262 L150 300 L220 255 L300 300 V400 H0Z" fill="#8fa58f" filter="url(#wc)"/>
+    <path d="M0 270 L60 215 L110 255 L170 200 L240 258 L300 225 V400 H0Z" fill="#b6a8c4" opacity=".85"/>
+    <path d="M0 312 L80 262 L150 300 L220 255 L300 300 V400 H0Z" fill="#8fa58f"/>
     <use href="#jmini" transform="translate(50 262) scale(1)"/>
     <rect y="338" width="300" height="62" fill="#6f876f" opacity=".9"/>
     <g fill="#fff" opacity=".6"><circle cx="40" cy="60" r="1.6"/><circle cx="120" cy="40" r="1.2"/><circle cx="250" cy="70" r="1.6"/></g>` },
@@ -1163,7 +1204,7 @@ const GAL = [
   { cap:'Cincin Janji', ar:'1/1', vb:'0 0 300 300', col:'a', svg:() => `
     <defs><linearGradient id="gRing" gradientUnits="userSpaceOnUse" x1="74" y1="104" x2="226" y2="208"><stop offset="0" stop-color="#f7e6b0"/><stop offset=".5" stop-color="#c8a35f"/><stop offset="1" stop-color="#8c6226"/></linearGradient><radialGradient id="gs3" cx=".5" cy=".5" r=".75"><stop offset="0" stop-color="#fff8ea"/><stop offset="1" stop-color="#ecdcc0"/></radialGradient></defs>
     <rect width="300" height="300" fill="url(#gs3)"/>
-    <ellipse cx="150" cy="230" rx="110" ry="14" fill="#8c6226" opacity=".14" filter="url(#blurM)"/>
+    <ellipse cx="150" cy="230" rx="110" ry="14" fill="url(#ws-8c6226)" opacity=".14"/>
     <circle cx="126" cy="156" r="52" fill="none" stroke="url(#gRing)" stroke-width="11"/><circle cx="174" cy="156" r="52" fill="none" stroke="url(#gRing)" stroke-width="11"/>
     <path d="M174 104 A52 52 0 0 1 174 208" fill="none" stroke="url(#gRing)" stroke-width="11"/>
     <circle cx="126" cy="156" r="46" fill="none" stroke="#fff3c9" stroke-opacity=".6" stroke-width="1.2"/>
@@ -1173,7 +1214,7 @@ const GAL = [
   { cap:'Kupu-kupu Taman', ar:'4/5', vb:'0 0 300 375', col:'b', svg:() => `
     <defs><linearGradient id="gs4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e3ebe0"/><stop offset="1" stop-color="#c3d3c0"/></linearGradient></defs>
     <rect width="300" height="375" fill="url(#gs4)"/>
-    <ellipse cx="80" cy="90" rx="110" ry="70" fill="#fff" opacity=".4" filter="url(#blurS)"/>
+    <ellipse cx="80" cy="90" rx="110" ry="70" fill="url(#ws-fff)" opacity=".4"/>
     <g stroke="#56694f" stroke-width="2.4" fill="none" stroke-linecap="round"><path d="M-6 330 C80 300 150 320 210 250"/><path d="M306 360 C230 320 190 330 150 290"/></g>
     <use href="#f-leaf" transform="translate(40 318) rotate(-50) scale(1.3)" style="color:#6d8a6a"/><use href="#f-leaf" transform="translate(90 310) rotate(40) scale(1.2)" style="color:#5c6f5b"/><use href="#f-leaf" transform="translate(140 316) rotate(-45) scale(1.2)" style="color:#7d9a78"/>
     <use href="#f-euc" transform="translate(240 346) rotate(190) scale(1.6)" style="color:#b7c9bb"/><use href="#f-euc" transform="translate(190 322) rotate(-150) scale(1.5)" style="color:#a8bfae"/>
@@ -1220,54 +1261,33 @@ gsap.ticker.lagSmoothing(0);
 lenis.stop();
 
 /* ============================================================
-   5 · SWAY ENGINE  (every branch + every bloom: own amplitude & duration)
+   5 · FLORAL WIND  (pure CSS compositor animation; paused + un-promoted while off-screen)
    ============================================================ */
-function initSway(root) {
-  const tws = [], k = reduce ? .35 : 1;
-  $$('.sway', root).forEach(el => {
-    const a = (+el.dataset.amp || 2.5) * k, d = +el.dataset.dur || 4, o = `${el.dataset.ox} ${el.dataset.oy}`;
-    tws.push(gsap.fromTo(el, { rotation: -a, svgOrigin: o }, { rotation: a, svgOrigin: o, duration: d, ease: 'sine.inOut', repeat: -1, yoyo: true }).progress(Math.random()));
-  });
-  $$('.bloom', root).forEach(el => {
-    const a = (+el.dataset.amp || 4) * k, d = +el.dataset.dur || 3, o = `${el.dataset.cx} ${el.dataset.cy}`;
-    tws.push(gsap.fromTo(el, { rotation: -a, svgOrigin: o }, { rotation: a, svgOrigin: o, duration: d, ease: 'sine.inOut', repeat: -1, yoyo: true }).progress(Math.random()));
-  });
-  return tws;
-}
-function swayWhenVisible(el, tws) {
-  new IntersectionObserver(es => es.forEach(e => tws.forEach(t => t.paused(!e.isIntersecting))), { rootMargin: '120px' }).observe(el);
-}
-const swayRoots = [];
-['#hero', '#gate', '#penutup', '#ayat', '#bride', '#groom'].forEach(sel => {
-  const el = $(sel); if (!el) return;
-  const tws = initSway(el); swayRoots.push({ el, tws }); swayWhenVisible(el, tws);
-});
+const florIO = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('off', !e.isIntersecting)), { rootMargin: '120px' });
+$$('[data-flor], #hero, #penutup').forEach(el => florIO.observe(el));
 
 /* ============================================================
-   6 · BUTTERFLIES (bezier flight, flapping wings)
+   6 · BUTTERFLIES  (bezier flight; wings flap in CSS, body = one transform write per frame)
    ============================================================ */
 const flies = [];
 class Fly {
   constructor(host, pal) {
-    this.host = host;
+    this.host = host; this.size = 30 + Math.random() * 16;
     this.el = document.createElement('div'); this.el.className = 'bfly'; this.el.innerHTML = butterflySVG(pal);
+    this.el.style.cssText = `width:${this.size}px;height:${this.size}px;opacity:0;--f:${(.17 + Math.random() * .1).toFixed(2)}s;transform:translate3d(-99px,-99px,0)`;
     host.appendChild(this.el);
-    this.size = 32 + Math.random() * 18;
-    gsap.set(this.el, { width: this.size, height: this.size, x: -80, y: -80, opacity: 0, xPercent: -50, yPercent: -50 });
-    gsap.to($$('.wl,.wr', this.el), { scaleX: .16, svgOrigin: '0 0', duration: .16 + Math.random() * .09, repeat: -1, yoyo: true, ease: 'sine.inOut' });
     this.live = false; this.vis = true; this.seg = null; this.phase = Math.random() * 6;
-    new IntersectionObserver(es => { this.vis = es[0].isIntersecting; }).observe(host);
+    new IntersectionObserver(es => { this.vis = es[0].isIntersecting; host.classList.toggle('paused', !this.vis); }).observe(host);
   }
-  bounds() { const r = this.host.getBoundingClientRect(); return { w: r.width, h: r.height }; }
-  newSeg(first) {
-    const b = this.bounds(), prev = this.seg;
-    const p0 = prev ? prev.p3 : { x: rand(.15, .85) * b.w, y: rand(.45, .75) * b.h };
-    const p3 = { x: rand(.06, .94) * b.w, y: rand(.1, .78) * b.h };
+  newSeg() {
+    const w = this.host.clientWidth, h = this.host.clientHeight, prev = this.seg;
+    const p0 = prev ? prev.p3 : { x: rand(.15, .85) * w, y: rand(.45, .75) * h };
+    const p3 = { x: rand(.06, .94) * w, y: rand(.1, .78) * h };
     const p1 = prev ? { x: p0.x + (prev.p3.x - prev.p2.x), y: p0.y + (prev.p3.y - prev.p2.y) } : { x: p0.x + rand(-120, 120), y: p0.y + rand(-140, 40) };
     const p2 = { x: p3.x + rand(-150, 150), y: p3.y + rand(-150, 150) };
     this.seg = { p0, p1, p2, p3 }; this.t0 = performance.now(); this.dur = rand(5200, 9000);
   }
-  start() { if (this.live) return; this.live = true; this.newSeg(true); gsap.to(this.el, { opacity: 1, duration: 1.6, delay: Math.random() * 1.6 }); }
+  start() { if (this.live) return; this.live = true; this.newSeg(); this.el.style.transitionDelay = (Math.random() * 1.5).toFixed(2) + 's'; this.el.style.opacity = 1; }
   update(now) {
     if (!this.live || !this.vis) return;
     let t = (now - this.t0) / this.dur; if (t >= 1) { this.newSeg(); t = 0; }
@@ -1276,59 +1296,60 @@ class Fly {
     const y = u * u * u * p0.y + 3 * u * u * t * p1.y + 3 * u * t * t * p2.y + t * t * t * p3.y;
     const dx = 3 * u * u * (p1.x - p0.x) + 6 * u * t * (p2.x - p1.x) + 3 * t * t * (p3.x - p2.x);
     const dy = 3 * u * u * (p1.y - p0.y) + 6 * u * t * (p2.y - p1.y) + 3 * t * t * (p3.y - p2.y);
-    const bob = Math.sin(now / 260 + this.phase) * 3;
-    gsap.set(this.el, { x, y: y + bob, rotation: Math.atan2(dy, dx) * 180 / Math.PI + 90 });
+    const bob = Math.sin(now / 260 + this.phase) * 3, h = this.size / 2;
+    this.el.style.transform = `translate3d(${(x - h).toFixed(1)}px,${(y + bob - h).toFixed(1)}px,0) rotate(${(Math.atan2(dy, dx) * 180 / Math.PI + 90).toFixed(1)}deg)`;
   }
 }
 $$('[data-flies]').forEach(host => {
   for (let i = 0; i < +host.dataset.flies; i++) flies.push(new Fly(host, i + (host.id === 'cFlies' ? 1 : 0)));
 });
-gsap.ticker.add(() => { const n = performance.now(); flies.forEach(f => f.update(n)); });
+gsap.ticker.add(() => { const n = performance.now(); for (const f of flies) f.update(n); });
 
 /* ============================================================
-   7 · LIVING PARTICLES (Canvas 2D: petals + gold sparkles)
+   7 · LIVING PARTICLES  (Canvas 2D, light: DPR 1 + 30fps + few sprites on phones)
    ============================================================ */
 const FX = (() => {
   const cvs = $('#fx'), ctx = cvs.getContext('2d');
-  let W = 0, H = 0, DPR = 1, petals = [], sparks = [], last = 0, running = false, T = 0, windX = 0;
+  const STEP = (LITE ? 1000 / 30 : 1000 / 60) - 3;
+  let W = 0, H = 0, petals = [], sparks = [], last = 0, running = false, T = 0, windX = 0;
   const PCOL = ['#f6c9cd', '#f2b3bb', '#fbe4e1', '#ffffff', '#e8a0ac', '#f9d8c8', '#f4c2c8', '#e6c984'];
   const star = (() => {
-    const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d');
-    const gr = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+    const c = document.createElement('canvas'); c.width = c.height = 48; const g = c.getContext('2d');
+    const gr = g.createRadialGradient(24, 24, 0, 24, 24, 24);
     gr.addColorStop(0, 'rgba(255,244,205,.95)'); gr.addColorStop(.28, 'rgba(232,200,120,.5)'); gr.addColorStop(1, 'rgba(200,163,95,0)');
-    g.fillStyle = gr; g.fillRect(0, 0, 64, 64);
+    g.fillStyle = gr; g.fillRect(0, 0, 48, 48);
     g.fillStyle = 'rgba(255,250,232,.98)'; g.beginPath();
-    g.moveTo(32, 6); g.lineTo(35, 29); g.lineTo(58, 32); g.lineTo(35, 35); g.lineTo(32, 58); g.lineTo(29, 35); g.lineTo(6, 32); g.lineTo(29, 29); g.closePath(); g.fill();
+    g.moveTo(24, 4); g.lineTo(26, 22); g.lineTo(44, 24); g.lineTo(26, 26); g.lineTo(24, 44); g.lineTo(22, 26); g.lineTo(4, 24); g.lineTo(22, 22); g.closePath(); g.fill();
     return c;
   })();
   function resize() {
-    const r = cvs.getBoundingClientRect(); DPR = Math.min(window.devicePixelRatio || 1, 2);
+    const r = cvs.getBoundingClientRect(), DPR = LITE ? 1 : Math.min(window.devicePixelRatio || 1, 1.5);
     W = r.width; H = r.height; cvs.width = Math.round(W * DPR); cvs.height = Math.round(H * DPR); ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
-    const k = reduce ? .35 : 1, np = Math.round((W < 500 ? 20 : 28) * k), ns = Math.round((W < 500 ? 34 : 48) * k);
+    const k = reduce ? .35 : 1, np = Math.round((LITE ? 10 : 24) * k), ns = Math.round((LITE ? 14 : 36) * k);
     while (petals.length < np) petals.push(mkPetal(true)); petals.length = np;
     while (sparks.length < ns) sparks.push(mkSpark(true)); sparks.length = ns;
   }
   function mkPetal(init) {
-    return { x: rand(-20, W + 20), y: init ? rand(-H * .2, H) : rand(-80, -20), s: rand(6.5, 13), vy: rand(22, 46), vx: rand(-6, 10),
+    return { x: rand(-20, W + 20), y: init ? rand(-H * .2, H) : rand(-80, -20), s: rand(6.5, 12), vy: rand(22, 46), vx: rand(-6, 10),
       sf: rand(.6, 1.6), sp: rand(0, 6.28), sa: rand(10, 26), rot: rand(0, 6.28), vr: rand(-1.4, 1.4), flip: rand(0, 6.28), vf: rand(1.2, 3.2),
       a: rand(.55, .92), c: PCOL[Math.floor(Math.random() * PCOL.length)] };
   }
   function mkSpark(init) {
-    return { x: rand(0, W), y: init ? rand(0, H) : H + 10, s: rand(5, 15), vy: rand(-12, -3), vx: rand(-4, 4), ph: rand(0, 6.28), sp: rand(.8, 2.2), a: rand(.35, 1) };
+    return { x: rand(0, W), y: init ? rand(0, H) : H + 10, s: rand(5, 14), vy: rand(-12, -3), vx: rand(-4, 4), ph: rand(0, 6.28), sp: rand(.8, 2.2), a: rand(.35, 1) };
   }
   function drawPetal(p) {
-    const sy = Math.cos(p.flip), s = p.s;
-    ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot); ctx.scale(1, .25 + Math.abs(sy) * .75);
-    ctx.globalAlpha = p.a * (sy < 0 ? .82 : 1);
-    ctx.fillStyle = p.c; ctx.beginPath();
+    const s = p.s;
+    ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot); ctx.scale(1, .25 + Math.abs(Math.cos(p.flip)) * .75);
+    ctx.globalAlpha = p.a; ctx.fillStyle = p.c; ctx.beginPath();
     ctx.moveTo(0, -s); ctx.bezierCurveTo(s * .95, -s * .6, s * .7, s * .75, 0, s); ctx.bezierCurveTo(-s * .7, s * .75, -s * .95, -s * .6, 0, -s); ctx.fill();
-    ctx.globalAlpha *= .5; ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.ellipse(-s * .12, -s * .15, s * .2, s * .5, 0, 0, 6.283); ctx.fill();
     ctx.restore();
   }
   function frame(now) {
     if (!running) return;
-    const dt = Math.min(.05, (now - last) / 1000 || .016); last = now; T += dt;
-    const vel = Math.abs(lenis.velocity || 0), boost = clamp(vel * 4, 0, 90);
+    requestAnimationFrame(frame);
+    if (now - last < STEP) return;
+    const dt = Math.min(.07, (now - last) / 1000); last = now; T += dt;
+    const boost = clamp(Math.abs(lenis.velocity || 0) * 4, 0, 90);
     windX = Math.sin(T * .25) * 14 + Math.sin(T * .9) * 6;
     ctx.clearRect(0, 0, W, H);
     for (const p of petals) {
@@ -1339,16 +1360,15 @@ const FX = (() => {
     for (const s of sparks) {
       s.y += s.vy * dt - boost * dt * .3; s.x += (s.vx + windX * .25) * dt;
       if (s.y < -20 || s.x < -20 || s.x > W + 20) Object.assign(s, mkSpark(false));
-      const tw = (Math.sin(T * s.sp + s.ph) + 1) / 2;
-      ctx.globalAlpha = s.a * (.15 + .85 * tw); const z = s.s * (.55 + .6 * tw);
+      const tw = (Math.sin(T * s.sp + s.ph) + 1) / 2, z = s.s * (.55 + .6 * tw);
+      ctx.globalAlpha = s.a * (.15 + .85 * tw);
       ctx.drawImage(star, s.x - z, s.y - z, z * 2, z * 2);
     }
     ctx.globalAlpha = 1;
-    requestAnimationFrame(frame);
   }
   function start() { if (running) return; running = true; last = performance.now(); requestAnimationFrame(frame); }
   function stop() { running = false; }
-  addEventListener('resize', resize);
+  let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { const r = cvs.getBoundingClientRect(); if (Math.abs(r.width - W) > 1 || Math.abs(r.height - H) > 140) resize(); }, 250); });
   document.addEventListener('visibilitychange', () => document.hidden ? stop() : start());
   resize(); start();
   return { resize };
@@ -1463,23 +1483,24 @@ function toast(msg) {
 let opened = false;
 const gateIntro = gsap.timeline({ paused: true, defaults: { ease: 'power3.out' } });
 gateIntro
-  .fromTo('#gateArch', { clipPath: 'inset(100% 0 0 0)', opacity: 0 }, { clipPath: 'inset(0% 0 0 0)', opacity: 1, duration: 1.8, ease: 'power2.inOut' }, 0)
+  .fromTo('#gateArch', { opacity: 0, scale: .96 }, { opacity: 1, scale: 1, duration: 1.6, ease: 'power2.out' }, 0)
   .fromTo('.gf', { scale: .7, opacity: 0, transformOrigin: '50% 50%' }, { scale: 1, opacity: 1, duration: 1.8, stagger: .12 }, 0)
-  .fromTo('[data-g]', { y: 26, opacity: 0, filter: 'blur(10px)' }, { y: 0, opacity: 1, filter: 'blur(0px)', duration: 1.2, stagger: .13, clearProps: 'filter' }, .35)
+  .fromTo('[data-g]', { y: 26, opacity: 0, ...fb(10) }, { y: 0, opacity: 1, ...fb0, duration: 1.2, stagger: .13, clearProps: 'filter' }, .35)
   .fromTo('#seal', { scale: .5, rotation: -20 }, { scale: 1, rotation: 0, duration: 1.4, ease: 'elastic.out(1,.55)' }, .9);
 const sealBreathe = gsap.to('#sealArt', { scale: 1.045, duration: 1.6, ease: 'sine.inOut', repeat: -1, yoyo: true });
 
 function playHero() {
   const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
   tl.fromTo('.h-backdrop', { scale: 1.2, transformOrigin: '50% 60%' }, { scale: 1, duration: 3, ease: 'power2.out' }, 0)
-    .fromTo('.h-joglo', { scale: 1.08, y: 36, opacity: 0, transformOrigin: '50% 100%' }, { scale: 1, y: 0, opacity: 1, duration: 2.2, ease: 'power3.out' }, .15)
-    .fromTo('.h-flor, .h-vine', { scale: .62, opacity: 0, transformOrigin: 'var(--o,0% 0%)' }, { scale: 1, opacity: 1, duration: 2.2, stagger: .1, ease: 'power3.out' }, .3)
-    .fromTo('[data-h]:not(.scroll-ind)', { y: 22, opacity: 0, filter: 'blur(10px)' }, { y: 0, opacity: 1, filter: 'blur(0px)', duration: 1.3, stagger: .18, clearProps: 'filter' }, .9)
-    .fromTo('[data-hname]', { clipPath: 'inset(-20% 100% -30% -30%)', filter: 'blur(10px)', opacity: 0, y: 14 }, { clipPath: 'inset(-20% -30% -30% -30%)', filter: 'blur(0px)', opacity: 1, y: 0, duration: 1.6, stagger: .32, ease: 'power3.inOut', clearProps: 'filter,clipPath' }, 1.05)
+    .fromTo('.h-jwrap', { scale: 1.08, y: 36, opacity: 0, transformOrigin: '50% 100%' }, { scale: 1, y: 0, opacity: 1, duration: 2.2, ease: 'power3.out' }, .15)
+    .fromTo('#hero .h-flor, #hero .h-vine', { scale: .62, opacity: 0, transformOrigin: 'var(--o,0% 0%)' }, { scale: 1, opacity: 1, duration: 2.2, stagger: .1, ease: 'power3.out' }, .3)
+    .fromTo('[data-h]:not(.scroll-ind)', { y: 22, opacity: 0, ...fb(10) }, { y: 0, opacity: 1, ...fb0, duration: 1.3, stagger: .18, clearProps: 'filter' }, .9)
+    .fromTo('[data-hname]', { clipPath: 'inset(-20% 100% -30% -30%)', ...fb(10), opacity: 0, y: 14 }, { clipPath: 'inset(-20% -30% -30% -30%)', ...fb0, opacity: 1, y: 0, duration: 1.6, stagger: .32, ease: 'power3.inOut', clearProps: 'filter,clipPath' }, 1.05)
     .fromTo('.scroll-ind', { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 1 }, 2.6);
   flies.filter(f => f.host.id === 'hFlies').forEach(f => f.start());
   return tl;
 }
+
 // bottom corner florals should grow from their own corner
 $('.h-ftr').style.setProperty('--o', '100% 0%'); $('.h-fbl').style.setProperty('--o', '0% 100%'); $('.h-fbr').style.setProperty('--o', '100% 100%');
 // hide hero copy until the doors open
@@ -1500,7 +1521,6 @@ function openInvitation() {
     .call(() => { playHero(); }, null, 1.5)
     .call(() => {
       $('#gate').style.display = 'none';
-      swayRoots.filter(r => r.el.id === 'gate').forEach(r => r.tws.forEach(t => t.kill()));
       document.documentElement.classList.remove('locked');
       window.scrollTo(0, 0); lenis.start(); lenis.scrollTo(0, { immediate: true });
       ScrollTrigger.refresh();
@@ -1516,7 +1536,7 @@ $('#openBtn').addEventListener('click', openInvitation);
    11 · SCROLL CHOREOGRAPHY
    ============================================================ */
 function initScroll() {
-  /* hero parallax across the 5 layers */
+  /* hero parallax across the 5 layers (transform only → compositor friendly) */
   if (!reduce) {
     const st = { trigger: '#hero', start: 'top top', end: 'bottom top', scrub: true };
     gsap.to('#hBack', { yPercent: 8, ease: 'none', scrollTrigger: st });
@@ -1526,79 +1546,77 @@ function initScroll() {
     gsap.to('#heroTxt', { yPercent: -22, opacity: 0, ease: 'none', scrollTrigger: { trigger: '#hero', start: 'top top', end: '70% top', scrub: true } });
   }
 
-  /* generic reveals: staggered fade-up + blur-to-sharp */
+  /* generic reveals: staggered fade-up (+ blur-to-sharp on desktop only) */
   $$('[data-rv]').forEach(el => {
-    const v = el.dataset.rv || 'up', d = parseFloat(el.dataset.d || 0), from = { opacity: 0, filter: 'blur(10px)' };
+    const v = el.dataset.rv || 'up', d = parseFloat(el.dataset.d || 0), from = { opacity: 0, ...fb(10) };
     if (v === 'up') from.y = 34; if (v === 'left') from.x = -46; if (v === 'right') from.x = 46; if (v === 'zoom') from.scale = .88;
     gsap.set(el, from);
-    ScrollTrigger.create({ trigger: el, start: 'top 90%', once: true,
-      onEnter: () => gsap.to(el, { opacity: 1, filter: 'blur(0px)', x: 0, y: 0, scale: 1, duration: 1.15, delay: d, ease: 'power3.out', clearProps: 'filter,transform' }) });
+    ScrollTrigger.create({ trigger: el, start: 'top 92%', once: true,
+      onEnter: () => gsap.to(el, { opacity: 1, ...fb0, x: 0, y: 0, scale: 1, duration: 1.05, delay: d, ease: 'power3.out', clearProps: 'filter,transform' }) });
   });
 
-  /* ayat: arch draws itself, text line by line */
+  /* ayat: arch rises in, text line by line */
   const arch = $('#archFrame');
-  gsap.set(arch, { clipPath: 'inset(0 0 100% 0)' });
-  ScrollTrigger.create({ trigger: arch, start: 'top 85%', once: true, onEnter: () => gsap.to(arch, { clipPath: 'inset(0 0 0% 0)', duration: 1.8, ease: 'power2.inOut', clearProps: 'clipPath' }) });
-  const salam = $('.salam'); gsap.set(salam, { opacity: 0, y: 16, filter: 'blur(6px)' });
-  ScrollTrigger.create({ trigger: arch, start: 'top 70%', once: true, onEnter: () => gsap.to(salam, { opacity: 1, y: 0, filter: 'blur(0px)', duration: 1, delay: .5 }) });
+  gsap.set(arch, { opacity: 0, y: 44 });
+  ScrollTrigger.create({ trigger: arch, start: 'top 88%', once: true, onEnter: () => gsap.to(arch, { opacity: 1, y: 0, duration: 1.5, ease: 'power3.out', clearProps: 'transform' }) });
+  const salam = $('.salam'); gsap.set(salam, { opacity: 0, y: 16 });
+  ScrollTrigger.create({ trigger: arch, start: 'top 70%', once: true, onEnter: () => gsap.to(salam, { opacity: 1, y: 0, duration: 1, delay: .5 }) });
   const q = $('#quoteText'), words = q.textContent.trim().split(/\s+/);
   q.innerHTML = words.map(w => `<span class="w">${w}</span>`).join(' ');
   const spans = $$('.w', q), tops = [];
   spans.forEach(s => { if (!tops.includes(s.offsetTop)) tops.push(s.offsetTop); });
   spans.forEach(s => { s.dataset.line = tops.indexOf(s.offsetTop); });
-  gsap.set(spans, { opacity: 0, y: 18, filter: 'blur(6px)' });
-  ScrollTrigger.create({ trigger: q, start: 'top 82%', once: true, onEnter: () => spans.forEach((s, i) =>
-    gsap.to(s, { opacity: 1, y: 0, filter: 'blur(0px)', duration: .9, delay: .2 + (+s.dataset.line) * .24 + (i % 6) * .025, ease: 'power3.out' })) });
+  gsap.set(spans, { opacity: 0, y: 18, ...fb(6) });
+  ScrollTrigger.create({ trigger: q, start: 'top 84%', once: true, onEnter: () => spans.forEach((s, i) =>
+    gsap.to(s, { opacity: 1, y: 0, ...fb0, duration: .9, delay: .2 + (+s.dataset.line) * .24 + (i % 6) * .025, ease: 'power3.out', clearProps: 'filter,transform' })) });
   gsap.set('.quote-src', { opacity: 0, y: 12 });
   ScrollTrigger.create({ trigger: '.quote-src', start: 'top 92%', once: true, onEnter: () => gsap.to('.quote-src', { opacity: 1, y: 0, duration: 1, delay: .3 }) });
 
-  /* mempelai: portraits reveal bottom → top */
+  /* mempelai: portrait slides up inside its arch (translate, not clip-path) */
   $$('.portrait').forEach(p => {
     const art = $('svg.pt', p);
-    gsap.set(p, { clipPath: 'inset(100% 0% 0% 0%)' }); gsap.set(art, { scale: 1.3 });
-    ScrollTrigger.create({ trigger: p, start: 'top 85%', once: true, onEnter: () => {
-      gsap.to(p, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.7, ease: 'power4.inOut', clearProps: 'clipPath' });
-      gsap.to(art, { scale: 1, duration: 2.3, ease: 'power3.out' });
-    } });
+    gsap.set(art, { yPercent: 100, scale: 1.15, transformOrigin: '50% 100%' });
+    ScrollTrigger.create({ trigger: p, start: 'top 88%', once: true, onEnter: () => gsap.to(art, { yPercent: 0, scale: 1, duration: 1.7, ease: 'power4.inOut', clearProps: 'transform' }) });
   });
   $$('.pspr').forEach((el, i) => { gsap.set(el, { opacity: 0, scale: .4 });
-    ScrollTrigger.create({ trigger: el, start: 'top 92%', once: true, onEnter: () => gsap.to(el, { opacity: 1, scale: 1, duration: 1.6, delay: .8 + (i % 2) * .15, ease: 'back.out(1.5)' }) }); });
+    ScrollTrigger.create({ trigger: el, start: 'top 92%', once: true, onEnter: () => gsap.to(el, { opacity: 1, scale: 1, duration: 1.4, delay: .8 + (i % 2) * .15, ease: 'back.out(1.5)' }) }); });
 
   /* story: golden line draws with scroll */
   gsap.fromTo('#storyLine', { scaleY: 0 }, { scaleY: 1, ease: 'none', scrollTrigger: { trigger: '#storyWrap', start: 'top 70%', end: 'bottom 62%', scrub: 1 } });
   $$('.s-item').forEach((it, i) => {
     const card = $('.s-card', it), dot = $('.s-dot', it), fx = i % 2 ? 56 : -56;
-    gsap.set(card, { x: fx, opacity: 0, filter: 'blur(8px)' }); gsap.set(dot, { scale: 0 });
-    ScrollTrigger.create({ trigger: it, start: 'top 82%', once: true, onEnter: () => {
+    gsap.set(card, { x: fx, opacity: 0 }); gsap.set(dot, { scale: 0 });
+    ScrollTrigger.create({ trigger: it, start: 'top 84%', once: true, onEnter: () => {
       gsap.to(dot, { scale: 1, duration: .8, ease: 'back.out(3)' });
-      gsap.to(card, { x: 0, opacity: 1, filter: 'blur(0px)', duration: 1.2, delay: .12, ease: 'power3.out', clearProps: 'filter' });
+      gsap.to(card, { x: 0, opacity: 1, duration: 1.1, delay: .12, ease: 'power3.out', clearProps: 'transform' });
     } });
   });
 
   /* gallery tiles */
   $$('.tile').forEach((t, i) => {
-    gsap.set(t, { clipPath: 'inset(100% 0 0 0)', y: 30 });
-    ScrollTrigger.create({ trigger: t, start: 'top 94%', once: true, onEnter: () => gsap.to(t, { clipPath: 'inset(0% 0 0 0)', y: 0, duration: 1.4, delay: (i % 2) * .12, ease: 'power4.inOut', clearProps: 'clipPath' }) });
+    gsap.set(t, { opacity: 0, y: 40, scale: .95 });
+    ScrollTrigger.create({ trigger: t, start: 'top 95%', once: true, onEnter: () => gsap.to(t, { opacity: 1, y: 0, scale: 1, duration: 1.1, delay: (i % 2) * .12, ease: 'power3.out', clearProps: 'transform' }) });
   });
 
-  /* penutup names */
-  const pn = $$('[data-pn]'); gsap.set(pn, { opacity: 0, y: 24, filter: 'blur(10px)' });
-  ScrollTrigger.create({ trigger: '#pnNames', start: 'top 88%', once: true, onEnter: () => gsap.to(pn, { opacity: 1, y: 0, filter: 'blur(0px)', duration: 1.5, stagger: .25, ease: 'power3.out', clearProps: 'filter' }) });
+  /* penutup */
+  const pn = $$('[data-pn]'); gsap.set(pn, { opacity: 0, y: 24, ...fb(10) });
+  ScrollTrigger.create({ trigger: '#pnNames', start: 'top 90%', once: true, onEnter: () => gsap.to(pn, { opacity: 1, y: 0, ...fb0, duration: 1.4, stagger: .25, ease: 'power3.out', clearProps: 'filter,transform' }) });
   ScrollTrigger.create({ trigger: '#penutup', start: 'top 80%', once: true, onEnter: () => flies.filter(f => f.host.id === 'cFlies').forEach(f => f.start()) });
 
   /* dock active state */
   const btns = $$('#dockNav button');
-  $$('#dockNav button').forEach(b => {
+  btns.forEach(b => {
     const id = b.dataset.go;
     ScrollTrigger.create({ trigger: '#' + id, start: 'top 55%', end: 'bottom 55%', onToggle: s => { if (s.isActive) btns.forEach(x => x.classList.toggle('on', x === b)); } });
     b.addEventListener('click', () => lenis.scrollTo('#' + id, { duration: 1.9, easing: t => 1 - Math.pow(1 - t, 4), offset: id === 'hero' ? 0 : -4 }));
   });
 }
+
 const fontsReady = (document.fonts && document.fonts.ready) || Promise.resolve();
 fontsReady.then(() => { initScroll(); ScrollTrigger.refresh(); gateIntro.play(0); });
 setTimeout(() => { if (gateIntro.progress() === 0) gateIntro.play(0); }, 2500);   // safety if fonts hang
 addEventListener('load', () => ScrollTrigger.refresh());
-addEventListener('resize', () => ScrollTrigger.refresh());
+let lastW = innerWidth, rt2; addEventListener('resize', () => { clearTimeout(rt2); rt2 = setTimeout(() => { if (innerWidth !== lastW) { lastW = innerWidth; ScrollTrigger.refresh(); } }, 300); });
 
 /* ============================================================
    12 · COUNTDOWN + CALENDAR + MAPS
