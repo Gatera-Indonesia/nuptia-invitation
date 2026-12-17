@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nuptia — Katalog Undangan Pernikahan Digital</title>
+<meta name="description" content="Koleksi undangan pernikahan digital animatif. Pilih, lihat demo, dan bagikan tautan untuk tiap tamu.">
+<meta name="theme-color" content="#2e0e15">
+<meta property="og:title" content="Nuptia — Katalog Undangan Pernikahan Digital">
+<meta property="og:description" content="Koleksi undangan pernikahan digital animatif.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#F8F4EC;--heritage:#4A1C24;--sage:#5C6F5B;--gold:#C8A35F;--ink:#2C2623;
+  --gold-grad:linear-gradient(135deg,#ecd7a2 0%,#c8a35f 48%,#9c7633 100%);
+  --noise:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='320' height='320'><filter id='n' x='0' y='0' width='100%' height='100%'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' seed='4' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .52  0 0 0 0 .4  0 0 0 0 .28  0 0 0 .55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  --kawung:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 44 44'><g fill='none' stroke='%23C8A35F' stroke-width='.9' stroke-opacity='.55'><ellipse cx='22' cy='11' rx='6' ry='10'/><ellipse cx='22' cy='33' rx='6' ry='10'/><ellipse cx='11' cy='22' rx='10' ry='6'/><ellipse cx='33' cy='22' rx='10' ry='6'/><circle cx='22' cy='22' r='2.2' fill='%23C8A35F' fill-opacity='.5'/></g></svg>")}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:'Plus Jakarta Sans',sans-serif;color:var(--ink);background:var(--paper);font-variant-numeric:lining-nums;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+button{font-family:inherit;cursor:pointer}
+.wrap{width:min(1120px,100% - 40px);margin:0 auto}
+
+/* HERO */
+.hero{position:relative;overflow:hidden;color:#f4e3b0;text-align:center;padding:84px 0 120px;
+  background:radial-gradient(90% 70% at 50% 0%,#6b2a37,transparent 70%),var(--kawung),linear-gradient(180deg,#4a1c24,#2e0e15);background-size:auto,44px 44px,auto}
+.hero::after{content:"";position:absolute;inset:0;background-image:var(--noise);opacity:.3;mix-blend-mode:overlay;pointer-events:none}
+.blob{position:absolute;border-radius:50%;filter:blur(90px);opacity:.4;animation:drift 24s ease-in-out infinite alternate}
+.blob.a{width:420px;height:420px;left:-120px;top:-100px;background:#c8a35f}
+.blob.b{width:380px;height:380px;right:-100px;bottom:-120px;background:#7d3a47;animation-delay:-8s}
+@keyframes drift{to{transform:translate(60px,40px) scale(1.15)}}
+.hero .wrap{position:relative;z-index:2}
+.brand{font-size:11px;letter-spacing:.5em;text-transform:uppercase;color:#e8d196;padding-left:.5em;margin:0}
+.hero h1{margin:10px 0 0;font-family:'Great Vibes',cursive;font-weight:400;font-size:clamp(64px,13vw,128px);line-height:1;padding:.1em .3em .15em;
+  background:linear-gradient(110deg,#c8a35f,#f7e8bb 40%,#e3c47c 60%,#c8a35f);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shimmer 7s linear infinite;display:inline-block}
+@keyframes shimmer{to{background-position:-220% 0}}
+.hero p.lead{font-family:'Cormorant Garamond',serif;font-size:clamp(18px,2.4vw,24px);line-height:1.55;color:#ecdcba;max-width:560px;margin:8px auto 0}
+.orn{display:flex;align-items:center;justify-content:center;gap:10px;margin:26px auto 0;color:var(--gold)}
+.orn i{display:block;width:70px;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}.orn i:last-child{transform:scaleX(-1)}
+.orn b{width:7px;height:7px;transform:rotate(45deg);border:1px solid var(--gold);background:rgba(200,163,95,.3)}
+.petals{position:absolute;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+.petal{position:absolute;top:-30px;width:12px;height:16px;border-radius:70% 30% 70% 30%;background:#f4c2c8;opacity:.7;animation:fall linear infinite}
+@keyframes fall{to{transform:translate(var(--dx),110vh) rotate(540deg)}}
+
+/* TOOLBAR */
+.bar{position:relative;z-index:5;margin-top:-34px}
+.bar-in{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:14px 16px;border-radius:20px;background:rgba(255,255,255,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(200,163,95,.6);box-shadow:0 24px 50px -26px rgba(74,28,36,.55)}
+.search{flex:1 1 220px;position:relative}
+.search input{width:100%;padding:12px 16px 12px 42px;border-radius:999px;border:1px solid rgba(200,163,95,.6);background:#fff;font:inherit;font-size:14px;outline:none}
+.search input:focus{border-color:var(--gold);box-shadow:0 0 0 4px rgba(200,163,95,.2)}
+.search svg{position:absolute;left:15px;top:50%;transform:translateY(-50%);width:17px;height:17px;color:var(--sage)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{padding:9px 15px;border-radius:999px;border:1px solid rgba(200,163,95,.7);background:transparent;color:var(--heritage);font-size:12px;font-weight:600;letter-spacing:.04em;transition:.25s}
+.chip:hover{background:rgba(200,163,95,.15)}
+.chip.on{background:linear-gradient(135deg,#6b2a37,#4a1c24);color:#f4e3b0;border-color:#4a1c24}
+
+/* GRID */
+main{padding:56px 0 40px;background:
+  radial-gradient(500px 360px at 0% 10%,rgba(239,201,198,.45),transparent 70%),radial-gradient(500px 360px at 100% 60%,rgba(160,184,158,.4),transparent 70%),var(--paper)}
+.sec-h{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:22px}
+.sec-h h2{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:30px;color:var(--heritage);margin:0}
+.count{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--sage);font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:24px}
+.card{position:relative;border-radius:22px;overflow:hidden;background:#fff;border:1px solid rgba(200,163,95,.6);box-shadow:0 22px 44px -26px rgba(74,28,36,.6);display:flex;flex-direction:column;
+  opacity:0;transform:translateY(24px);animation:rise .8s cubic-bezier(.2,.8,.2,1) forwards;transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .4s}
+.card:hover{transform:translateY(-6px);box-shadow:0 34px 56px -26px rgba(74,28,36,.7)}
+@keyframes rise{to{opacity:1;transform:none}}
+.thumb{position:relative;aspect-ratio:4/5;overflow:hidden;display:block;text-decoration:none}
+.thumb svg{width:100%;height:100%;display:block;transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.card:hover .thumb svg{transform:scale(1.06)}
+.badge{position:absolute;top:14px;left:14px;padding:5px 11px;border-radius:999px;background:rgba(58,16,23,.8);color:#f4e3b0;font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;font-weight:600;backdrop-filter:blur(6px)}
+.body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:6px;flex:1}
+.body h3{font-family:'Cormorant Garamond',serif;font-size:27px;font-weight:600;color:var(--heritage);margin:0;line-height:1.1}
+.sub{font-size:12.5px;color:var(--sage);font-weight:500;margin:0}
+.meta{font-size:12.5px;color:#6b5f57;font-weight:300;margin:2px 0 6px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+.tags span{font-size:10px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;padding:4px 9px;border-radius:999px;background:rgba(92,111,91,.13);color:var(--sage)}
+.feat{margin:0 0 8px;padding:0;list-style:none;font-size:12px;color:#5b504a;font-weight:300;line-height:1.7}
+.feat li::before{content:"✦ ";color:var(--gold)}
+.actions{margin-top:auto;display:flex;gap:8px;flex-wrap:wrap}
+.btn{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:11px 14px;border-radius:999px;border:0;font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:600;text-decoration:none;transition:.25s;white-space:nowrap}
+.btn:active{transform:scale(.96)}
+.btn-gold{background:linear-gradient(135deg,#ecd7a2,#c8a35f 50%,#a47c38);color:#3a1017;box-shadow:0 8px 20px -8px rgba(140,100,40,.7)}
+.btn-ghost{background:transparent;border:1px solid rgba(200,163,95,.9);color:var(--heritage)}
+.btn-ghost:hover{background:rgba(200,163,95,.15)}
+.soon{border-style:dashed;background:rgba(255,255,255,.5);box-shadow:none;align-items:center;justify-content:center;text-align:center;min-height:360px;padding:30px}
+.soon:hover{transform:none;box-shadow:none}
+.soon .plus{width:58px;height:58px;border-radius:50%;border:1px dashed var(--gold);display:grid;place-items:center;font-size:28px;color:var(--gold);margin-bottom:14px}
+.soon p{margin:0;font-family:'Cormorant Garamond',serif;font-size:21px;color:var(--heritage)}
+.soon small{display:block;margin-top:6px;font-size:12px;color:#8a7d73;font-weight:300}
+.empty{display:none;text-align:center;padding:60px 0;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:22px;color:#8a7d73}
+
+/* MODAL */
+.modal{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(32,8,14,.7);backdrop-filter:blur(8px)}
+.modal.open{display:flex}
+.panel{width:min(440px,100%);padding:28px 24px 24px;border-radius:24px;background:var(--paper);border:1px solid rgba(200,163,95,.8);box-shadow:0 40px 80px rgba(0,0,0,.5);animation:rise .5s cubic-bezier(.2,.8,.2,1) forwards;opacity:0}
+.panel h4{font-family:'Great Vibes',cursive;font-weight:400;font-size:42px;line-height:1.1;color:var(--heritage);margin:0;text-align:center}
+.panel p{font-size:13px;color:#5b504a;font-weight:300;line-height:1.7;text-align:center;margin:6px 0 16px}
+.panel label{display:block;font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--sage);font-weight:600;margin-bottom:7px}
+.panel input{width:100%;padding:13px 15px;border-radius:12px;border:1px solid rgba(200,163,95,.6);font:inherit;font-size:14px;outline:none;background:#fff}
+.panel input:focus{border-color:var(--gold);box-shadow:0 0 0 4px rgba(200,163,95,.2)}
+.url{margin:14px 0;padding:12px 14px;border-radius:12px;background:rgba(200,163,95,.12);border:1px dashed rgba(200,163,95,.8);font-size:12px;word-break:break-all;color:var(--heritage);line-height:1.6}
+.row{display:flex;gap:8px}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,30px);opacity:0;pointer-events:none;z-index:60;padding:12px 20px;border-radius:999px;background:rgba(58,16,23,.95);color:#f4e3b0;font-size:13px;font-weight:500;border:1px solid rgba(232,209,150,.6);transition:.4s}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+footer{background:linear-gradient(180deg,#4a1c24,#2e0e15);color:rgba(236,220,186,.7);text-align:center;padding:46px 20px 52px}
+footer .s{font-family:'Great Vibes',cursive;font-size:44px;color:#e8d196;margin:0}
+footer p{margin:6px 0 0;font-size:11px;letter-spacing:.24em;text-transform:uppercase}
+@media (prefers-reduced-motion:reduce){.blob,.petal,.hero h1{animation:none}.card{animation-duration:.01s}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="blob a"></div><div class="blob b"></div>
+  <div class="petals" id="petals" aria-hidden="true"></div>
+  <div class="wrap">
+    <p class="brand">Katalog Undangan Digital</p>
+    <h1>Nuptia</h1>
+    <p class="lead">Undangan pernikahan yang hidup: bunga bergoyang, kelopak berjatuhan, dan segel lilin yang terbuka perlahan.</p>
+    <div class="orn"><i></i><b></b><i></i></div>
+  </div>
+</header>
+
+<div class="bar"><div class="wrap"><div class="bar-in">
+  <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4-4"/></svg><input id="q" type="search" placeholder="Cari nama, tema, atau kota…" aria-label="Cari undangan"></label>
+  <div class="chips" id="chips" role="group" aria-label="Filter tema"></div>
+</div></div></div>
+
+<main>
+  <div class="wrap">
+    <div class="sec-h"><h2>Koleksi Undangan</h2><span class="count" id="count"></span></div>
+    <div class="grid" id="grid"></div>
+    <p class="empty" id="empty">Belum ada undangan yang cocok.</p>
+  </div>
+</main>
+
+<footer><p class="s">Nuptia</p><p>Dibuat dengan cinta · Gatera Indonesia</p></footer>
+
+<!-- Dialog: tautan untuk tamu -->
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <div class="panel">
+    <h4 id="mTitle">Tautan Tamu</h4>
+    <p>Ketik nama tamu agar tampil di sampul undangan.</p>
+    <label for="guest">Nama tamu</label>
+    <input id="guest" type="text" maxlength="60" placeholder="Contoh: Bapak Budi Santoso" autocomplete="off">
+    <div class="url" id="url"></div>
+    <div class="row">
+      <button class="btn btn-gold" id="copy" type="button">Salin Tautan</button>
+      <a class="btn btn-ghost" id="open" target="_blank" rel="noopener">Buka</a>
+      <button class="btn btn-ghost" id="close" type="button" style="flex:0 0 auto">Tutup</button>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="invitations.js"></script>
+<script>
+(() => {
+  'use strict';
+  const $ = (s, r = document) => r.querySelector(s);
+  const list = (window.INVITATIONS || []).slice().sort((a, b) => b.date.localeCompare(a.date));
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const base = () => new URL('.', location.href).href;           // works on github.io/<repo>/ and locally
+  const linkFor = (slug, guest) => base() + 'invitations/' + encodeURIComponent(slug) + '/' + (guest ? '?to=' + encodeURIComponent(guest).replace(/%20/g, '+') : '');
+
+  /* petals in hero */
+  const pw = $('#petals');
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) for (let i = 0; i < 16; i++) {
+    const p = document.createElement('i'); p.className = 'petal';
+    p.style.cssText = `left:${Math.random() * 100}%;--dx:${(Math.random() - .5) * 200}px;animation-duration:${9 + Math.random() * 10}s;animation-delay:${-Math.random() * 14}s;transform:scale(${.6 + Math.random() * .9});background:${['#f4c2c8', '#fbe4e1', '#e8a0ac', '#e6c984'][i % 4]}`;
+    pw.appendChild(p);
+  }
+
+  /* generated thumbnail (until a real screenshot exists at invitations/<slug>/thumb.webp) */
+  function thumb(it) {
+    const [c1, c2, dark, gold] = it.palette, id = 'g' + it.slug.replace(/\W/g, '');
+    return `<svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset=".65" stop-color="${c2}"/></linearGradient>
+      <radialGradient id="${id}s"><stop offset="0" stop-color="#fff7de"/><stop offset="1" stop-color="#fbdca8" stop-opacity="0"/></radialGradient></defs>
+      <rect width="400" height="500" fill="url(#${id})"/>
+      <circle cx="270" cy="250" r="120" fill="url(#${id}s)"/><circle cx="270" cy="250" r="34" fill="#fde7bf" opacity=".9"/>
+      <path d="M0 330 L60 280 L120 322 L190 262 L260 318 L330 272 L400 316 V500 H0Z" fill="#b6a8c4" opacity=".7"/>
+      <path d="M0 372 L90 322 L170 362 L250 312 L330 360 L400 330 V500 H0Z" fill="#8fa58f"/>
+      <rect y="420" width="400" height="80" fill="#6f876f"/>
+      <g fill="${dark}" transform="translate(110 330) scale(1.05)"><path d="M0 70 C25 70 40 62 48 48 H152 C160 62 175 70 200 70 L196 76 H4Z"/><path d="M52 48 C58 36 60 28 66 22 H134 C140 28 142 36 148 48Z"/><path d="M74 22 C80 14 84 10 90 6 H110 C116 10 120 14 126 22Z"/><rect x="98" y="-4" width="4" height="10"/><rect x="40" y="76" width="120" height="16" fill="${dark}" opacity=".85"/></g>
+      <text x="200" y="120" text-anchor="middle" font-family="Cormorant Garamond,serif" font-size="13" letter-spacing="6" fill="${dark}" opacity=".8">THE WEDDING OF</text>
+      <text x="200" y="190" text-anchor="middle" font-family="Great Vibes,cursive" font-size="64" fill="${dark}">${esc(it.title)}</text>
+      <g fill="${gold}" opacity=".9"><path d="M60 60 l3 9 9 3 -9 3 -3 9 -3 -9 -9 -3 9 -3z"/><path d="M340 440 l2 6 6 2 -6 2 -2 6 -2 -6 -6 -2 6 -2z"/></g></svg>`;
+  }
+
+  /* filters */
+  const tags = ['Semua', ...new Set(list.flatMap(i => i.tags || []))];
+  let tag = 'Semua', term = '';
+  const chips = $('#chips');
+  chips.innerHTML = tags.map(t => `<button class="chip${t === tag ? ' on' : ''}" type="button" data-t="${esc(t)}">${esc(t)}</button>`).join('');
+  chips.addEventListener('click', e => { const b = e.target.closest('.chip'); if (!b) return; tag = b.dataset.t; chips.querySelectorAll('.chip').forEach(c => c.classList.toggle('on', c === b)); render(); });
+  $('#q').addEventListener('input', e => { term = e.target.value.trim().toLowerCase(); render(); });
+
+  function render() {
+    const rows = list.filter(i => (tag === 'Semua' || (i.tags || []).includes(tag)) &&
+      (!term || [i.title, i.subtitle, i.city, i.dateLabel, ...(i.tags || [])].join(' ').toLowerCase().includes(term)));
+    $('#count').textContent = rows.length + ' undangan';
+    $('#empty').style.display = rows.length ? 'none' : 'block';
+    const cards = rows.map((it, n) => `
+      <article class="card" style="animation-delay:${n * .08}s">
+        <a class="thumb" href="${linkFor(it.slug)}" aria-label="Lihat demo ${esc(it.title)}">${thumb(it)}<span class="badge">${it.status === 'live' ? 'Demo aktif' : 'Segera'}</span></a>
+        <div class="body">
+          <h3>${esc(it.title)}</h3>
+          <p class="sub">${esc(it.subtitle)}</p>
+          <p class="meta">${esc(it.dateLabel)} · ${esc(it.city)}</p>
+          <div class="tags">${(it.tags || []).map(t => `<span>${esc(t)}</span>`).join('')}</div>
+          <ul class="feat">${(it.features || []).map(f => `<li>${esc(f)}</li>`).join('')}</ul>
+          <div class="actions">
+            <a class="btn btn-gold" href="${linkFor(it.slug)}">Lihat Demo</a>
+            <button class="btn btn-ghost" type="button" data-share="${esc(it.slug)}">Tautan Tamu</button>
+          </div>
+        </div>
+      </article>`).join('');
+    const soon = (!term && tag === 'Semua') ? `<article class="card soon" style="animation-delay:${rows.length * .08}s"><div class="plus">+</div><p>Undangan berikutnya</p><small>Tambahkan di <code>invitations.js</code></small></article>` : '';
+    $('#grid').innerHTML = cards + soon;
+  }
+  render();
+
+  /* guest-link dialog */
+  const modal = $('#modal'); let cur = null;
+  const upd = () => { const u = linkFor(cur.slug, $('#guest').value.trim()); $('#url').textContent = u; $('#open').href = u; };
+  $('#grid').addEventListener('click', e => { const b = e.target.closest('[data-share]'); if (!b) return; cur = list.find(i => i.slug === b.dataset.share); $('#mTitle').textContent = cur.title; $('#guest').value = ''; upd(); modal.classList.add('open'); $('#guest').focus(); });
+  $('#guest').addEventListener('input', upd);
+  $('#close').addEventListener('click', () => modal.classList.remove('open'));
+  modal.addEventListener('click', e => { if (e.target === modal) modal.classList.remove('open'); });
+  addEventListener('keydown', e => { if (e.key === 'Escape') modal.classList.remove('open'); });
+  function toast(m) { const t = $('#toast'); t.textContent = m; t.classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('show'), 2200); }
+  $('#copy').addEventListener('click', async () => {
+    const u = $('#url').textContent;
+    try { await navigator.clipboard.writeText(u); } catch (e) { const ta = document.createElement('textarea'); ta.value = u; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); }
+    toast('Tautan berhasil disalin!');
+  });
+})();
+</script>
+</body>
+</html>
